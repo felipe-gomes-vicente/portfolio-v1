@@ -4,6 +4,7 @@ import "./styles/globals.css"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import { ThemeProvider } from "next-themes"
+import { LanguageProvider } from "./context/LanguageContext"
 import Head from "./head"
 
 export default function RootLayout({
@@ -13,16 +14,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
-      {/*
-        <head /> will contain the components returned by the nearest parent
-        head.tsx. Find out more at https://beta.nextjs.org/docs/api-reference/file-conventions/head
-      */}
       <Head />
       <body className="dark:bg-gray-900">
         <ThemeProvider enableSystem={true} attribute="class">
-          <Navbar />
-          {children}
-          <Footer />
+          <LanguageProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
