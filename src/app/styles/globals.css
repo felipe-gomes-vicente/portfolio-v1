@@ -1,3 +1,43 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 976px;
+  --breakpoint-xl: 1440px;
+
+  --animate-fadeIn: fadeIn 1.5s;
+  --animate-bounce: bounce 0.5s alternate cubic-bezier(0.95, 0.05, 0.795, 0.035) infinite;
+  --animate-slideUp: slideUp 0.5s;
+  --animate-slideUpEaseInOut: slideUp 0.5s ease-in-out;
+  --animate-slideUpCubiBezier: slideUp 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce {
+    from {
+      transform: translateY(10px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
