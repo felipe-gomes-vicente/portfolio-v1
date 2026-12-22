@@ -1,98 +1,50 @@
-import React from "react"
+"use client"
 
-const skills = [
-  { skill: "React" },
-  { skill: "TypeScript" },
-  { skill: "JavaScript" },
-  { skill: "Angular" },
-  { skill: "JQuery" },
-  { skill: "HTML" },
-  { skill: "CSS" },
-  { skill: "SQL" },
-  { skill: "Git" },
-  { skill: "SQL Server" },
-  { skill: "SQL Server Management Studio(SSMS)" },
-  { skill: "Jest" },
-  { skill: "Cypress" },
-  { skill: "GitHub" },
-  { skill: "Gitlab" },
-  { skill: "Azure DevOps" },
-  { skill: "Scrum" },
-  { skill: "NextJS" },
-  { skill: "NodeJS" },
-  { skill: "Tailwind CSS" },
-  { skill: "Bootstrap" },
-  { skill: "Vscode" },
-  { skill: "Markdown" },
-  { skill: "Figma" },
-]
+import React from "react"
+import { useLanguage } from "@/app/context/LanguageContext"
 
 const AboutSection = () => {
-  return (
+  const { content } = useLanguage()
 
+  return (
     <section id="about">
-      <div className="my-12 pb-12 md:pt-16 md:pb-48">
-        <h1 className="text-center font-bold text-4xl">
-          About Me
-          <hr className="w-6 h-1 mx-auto my-4 bg-violet-500 border-0 rounded"></hr>
-        </h1>
+      <div className="my-12 pb-12 md:pt-16 md:pb-24">
+        <h2 className="text-center font-bold text-4xl">
+          {content.about.title}
+          <hr className="w-6 h-1 mx-auto my-4 bg-violet-500 border-0 rounded" />
+        </h2>
 
         <div className="flex flex-col space-y-10 items-stretch justify-center align-top md:space-x-10 md:space-y-0 md:p-4 md:flex-row md:text-left">
-          <div className="md:w-1/2 ">
-            <h1 className="text-center text-2xl font-bold mb-6 md:text-left">
-              Get to know me!
-            </h1>
-            <p>
-              Hi, my name is Felipe and I&#39;m a{" "}
-              <span className="font-bold">{"highly ambitious"}</span>,
-              <span className="font-bold">{" self-motivated"}</span> and Frontend Developer starting freelance work in 
-              2021, I&#39;ve been working as a Junior Front-end Developer since 2023. in São Paulo, SP.
-            </p>
-            <br />
-            <p>
-              I graduated from Uninove University, São Paulo in 2022
-              in Tecnologia em Sistemas para Internet.
-              {/* and have been working in the
-              field ever since. */}
-            </p>
-            <br />
-            <p>
-              I have a wide range of hobbies and passions that keep me busy.
-              From reading books, playing movies and series, code.
-            </p>
-            <br />
-            <p>
-              I believe that you should{" "}
-              <span className="font-bold text-violet-400">
-                never stop growing
-              </span>{" "}
-              and that&#39;s what I strive to do, I have a passion for technology, I&#39;m always looking to improve my 
-              learning and communication skills, I&#39;m curious and resilient and a desire to always push the limits of what is
-              possible. I am excited to see where my career takes me and am always open to new opportunities. 🙂
-            </p>
+          <div className="md:w-1/2 space-y-4 leading-relaxed text-neutral-700 dark:text-neutral-200">
+            <h3 className="text-center text-2xl font-bold mb-4 text-neutral-900 dark:text-neutral-100 md:text-left">
+              {content.about.knowMeTitle}
+            </h3>
+            {content.about.paragraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
           </div>
 
           <div className="text-center md:w-1/2 md:text-left">
-            <h1 className="text-2xl font-bold mb-6">My Skills</h1>
-            <div className="flex flex-wrap flex-row justify-center z-10 md:justify-start">
-              {skills.map((item, idx) => {
-                return (
-                  <p
-                    key={idx}
-                    className="bg-gray-200 px-4 py-2 mr-2 mt-2 text-gray-500 rounded font-semibold"
-                  >
-                    {item.skill}
-                  </p>
-                )
-              })}
+            <h3 className="text-2xl font-bold mb-4">{content.about.skillsTitle}</h3>
+            <div className="space-y-5">
+              {content.about.skillGroups.map((group) => (
+                <div key={group.title}>
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-400 mb-2">
+                    {group.title}
+                  </h4>
+                  <div className="flex flex-wrap flex-row justify-center md:justify-start gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="bg-gray-200 dark:bg-gray-800 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-200 rounded font-medium"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
-            {/* <Image
-              src="/hero.jpeg"
-              alt=""
-              width={325}
-              height={325}
-              className="hidden md:block md:relative md:bottom-4 md:left-32 md:z-0"
-            /> */}
           </div>
         </div>
       </div>
